@@ -78,7 +78,7 @@ ZSH_TMUX_AUTOSTART=false
 # Custom plugins may be added to $ZSH_CUSTOM/plugins/
 # Example format: plugins=(rails git textmate ruby lighthouse)
 # Add wisely, as too many plugins slow down shell startup.
-plugins=(git fzf zsh-autosuggestions zsh-syntax-highlighting chezmoi dirhistory python {{ .zsh_plugins }})
+plugins=(git zsh-autosuggestions zsh-syntax-highlighting dirhistory python)
 
 source $ZSH/oh-my-zsh.sh
 
@@ -95,7 +95,7 @@ source $ZSH/oh-my-zsh.sh
 # else
 #   export EDITOR='mvim'
 # fi
-export EDITOR='{{ .editor }}'
+export EDITOR='vim'
 
 # Compilation flags
 # export ARCHFLAGS="-arch x86_64"
