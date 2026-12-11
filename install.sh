@@ -30,7 +30,15 @@ if [[ ! -d $ZSH_CUSTOM/plugins/zsh-syntax-highlighting ]]; then
 fi
 
 for file in .zshrc .p10k.zsh .tmux.conf; do
-  if [[ ! -L $TARGET_DIR/$file ]]; then
-    ln --symbolic --backup --suffix=".save" "$SOURCE_DIR/$file" "$TARGET_DIR/$file"
+  source="$SOURCE_DIR/$file"
+  target="$TARGET_DIR/$file"
+
+  if [[ ! -L $target ]]; then
+    ln --verbose --symbolic --backup --suffix=".save" "$source" "$target"
+    continue
+  fi
+
+  if [[ ! $(readlink -f -- "$target") == "$source" ]]; then
+    ln --verbose --symbolic --force "$source" "$target"
   fi
 done
